@@ -1,26 +1,64 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --tf-primary: #0091ff;
+  --tf-primary-hover: #007ee0;
+  --tf-navy: #113264;
+  --tf-navy-hover: #17407e;
+  --tf-bg: #f5f8fc;
+  --tf-surface: #ffffff;
+  --tf-border: #e4eaf2;
+  --tf-text: #20334d;
+  --tf-text-secondary: #718096;
+  --tf-subtle-blue: #eaf5ff;
+  --tf-success: #16a36a;
+  --tf-warning: #e99a24;
+  --tf-danger: #d9485f;
+  --tf-purple: #8b5cf6;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--tf-bg);
+  --color-foreground: var(--tf-text);
+  --color-primary: var(--tf-primary);
+  --color-navy: var(--tf-navy);
+  --color-surface: var(--tf-surface);
+  --color-border: var(--tf-border);
+  --color-muted: var(--tf-text-secondary);
+  --color-subtle-blue: var(--tf-subtle-blue);
+  --color-success: var(--tf-success);
+  --color-warning: var(--tf-warning);
+  --color-danger: var(--tf-danger);
+  --color-purple: var(--tf-purple);
+  --font-sans: var(--font-geist-sans), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  border-color: var(--tf-border);
 }
 
+html,
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--tf-bg);
+  color: var(--tf-text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+*:focus-visible {
+  outline: 2px solid var(--tf-primary);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
